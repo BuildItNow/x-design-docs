@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cpq-demo — modular grandstand configurator</title>
+<link rel="stylesheet" href="./cpq-demo.css">
+<style>
+  /* The shell fills its host (see src/app/styles.css: height:100%), so the page has to give it a box.
+     Without this the mount element is 0px tall and the demo looks broken rather than empty. */
+  html, body { height: 100%; margin: 0; }
+  #cpq-app { height: 100%; }
+  .fallback { padding: 2rem 1.5rem; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+              max-width: 44rem; margin-inline: auto; }
+  .fallback code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+  /* Sits under the full-height app without disturbing it: the shell fills #cpq-app, so the notice cannot live
+     inside it. Absolute keeps it out of the layout flow the WebGL canvas measures against. */
+  .licence { position: fixed; left: 1rem; bottom: 0.75rem; margin: 0; z-index: 10;
+             font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+             color: #fff; background: rgb(0 0 0 / 55%); padding: 0.35rem 0.6rem; border-radius: 6px; }
+  .licence a { color: inherit; }
+</style>
+</head>
+<body>
+
+<div id="cpq-app"></div>
+
+<noscript>
+  <div class="fallback">
+    <h1>cpq-demo needs JavaScript</h1>
+    <p>The configurator is a WebGL app; enable scripting and reload.</p>
+  </div>
+</noscript>
+
+<div id="load-error" hidden class="fallback">
+  <h1>The demo could not start</h1>
+  <p>Model assets are served from <code>../../assets/models</code>, next to this page's repository. If you moved
+     this page, set the asset root before loading the bundle:</p>
+  <pre><code>&lt;script&gt;window.CPQ_ASSET_BASE = "/path/to/assets/models";&lt;/script&gt;</code></pre>
+</div>
+
+<!-- The bundle renders its own demo-pricing notice, but nothing states the asset terms — those live in the
+     repository, so a page visitor needs pointing at them. Kept in the page rather than the bundle: the licence is
+     about this repository's copy of the models, not about the demo code. -->
+<p class="licence">Model assets are for demonstration and evaluation only — <strong>no commercial use</strong>.
+   See <a href="../../assets/LICENSE.md">the licence</a>.</p>
+
+<script src="./cpq-demo.js"></script>
+<script>
+  // The bundle picks its asset root from the page url: the dev server's /__models mount, or a path resolved
+  // against this document. This page is the static case, so ../../assets/models is what it resolves to.
+  try {
+    CPQDemo.mount(document.getElementById('cpq-app'));
+  } catch (err) {
+    document.getElementById('load-error').hidden = false;
+    console.error(err);
+  }
+</script>
+
+</body>
+</html>

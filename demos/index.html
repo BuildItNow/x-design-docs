@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>demos — index</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 3rem 1.5rem; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         max-width: 44rem; margin-inline: auto; }
+  h1 { font-size: 1.5rem; letter-spacing: -0.01em; }
+  p.lede { opacity: 0.72; }
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  li a { display: block; padding: 1rem 1.25rem; border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+         border-radius: 10px; text-decoration: none; color: inherit; }
+  li a:hover { border-color: currentColor; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>demos</h1>
+<p class="lede">Standalone pages for the x-design toolchain. No build step, no server — each page opens
+straight from the file system and also works as served by GitHub Pages.</p>
+
+<ul>
+  <li><a href="cpq-demo/index.html"><code>cpq-demo</code> — the grandstand configurator, live<br>
+      <span>Runs from this file directly; its model assets are served from <code>../assets/models/</code>.</span></a></li>
+  <li><a href="../docs/cpq-demo/cpq-demo.md"><code>cpq-demo</code> — the same demo, documented<br>
+      <span>Embed contract, asset licence, and what the bundle is measured to weigh.</span></a></li>
+</ul>
+
+<p class="lede">Add a page here or it stays unreachable: this index is the only entry point GitHub Pages
+serves at the section root.</p>
+
+</body>
+</html>

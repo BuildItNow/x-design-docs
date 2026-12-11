@@ -1,0 +1,5 @@
+# Build output: copied from the x-design workspace, never hand-edited. Marked generated so git
+# skips whitespace and line-ending fixups on it (a minified three.js bundle carries trailing spaces inside
+# its GLSL shader strings, which cannot be removed without changing the artifact).
+demos/**/cpq-demo.js linguist-generated=true -text -whitespace
+demos/**/cpq-demo.css linguist-generated=true -text -whitespace
